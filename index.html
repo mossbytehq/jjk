@@ -65,13 +65,21 @@
   /* Styled open list where the browser supports it; others keep their native list */
   @supports (appearance: base-select) {
     select.field, select.field::picker(select) { appearance: base-select; }
-    select.field { align-items: center; }
-    select.field::picker-icon { display: none; }
+    select.field { align-items: center; padding-right: 1rem; background-image: none; }
+    select.field::picker-icon {
+      content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%236F4220' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");
+      display: flex; align-items: center; margin-left: auto; transition: rotate .22s ease;
+    }
+    select.field:open::picker-icon { rotate: 180deg; }
     select.field::picker(select) {
       margin-block: 4px; padding: 6px; max-height: min(20rem, 45vh); overflow-y: auto;
       border: 1px solid #6F4220; border-radius: 2px; background: #fff; color: #2E1A0D;
       box-shadow: 0 8px 20px rgb(46 26 13 / .18);
+      opacity: 0; transform: translateY(-8px);
+      transition: opacity .15s ease-in, transform .15s ease-in, overlay .15s allow-discrete, display .15s allow-discrete;
     }
+    select.field:open::picker(select) { opacity: 1; transform: none; transition-duration: .22s; transition-timing-function: cubic-bezier(.2,.7,.2,1); }
+    @starting-style { select.field:open::picker(select) { opacity: 0; transform: translateY(-8px); } }
     select.field option { min-height: 44px; padding: 8px 10px; gap: 10px; align-items: center; border-radius: 2px; }
     select.field option:hover, select.field option:focus-visible { background: #E8EFE4; outline: none; }
     select.field option:checked { background: #C5D6BC; font-weight: 600; }
@@ -82,6 +90,8 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto !important; }
     #menu, #menu.open, #menu > div, #menu.open > div, #menuBtn path { transition: none; }
+    select.field::picker-icon { transition: none; }
+    select.field::picker(select) { transition: none !important; }
   }
 </style>
 </head>
