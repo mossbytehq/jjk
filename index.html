@@ -77,7 +77,7 @@
 <body>
 <a href="#products" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-4">Skip to products</a>
 
-<p class="bg-bark px-5 py-2 text-center text-sm text-white">Design concept for JJ&amp;K Distributors. Products shown are samples and nothing you enter is sent.</p>
+<p class="bg-bark px-5 py-2 text-center text-sm text-white">Design concept by <strong class="font-semibold">MossByte Agency</strong> for JJ&amp;K Distributors. Products are samples and nothing you enter is sent.</p>
 
 <header class="on-dark sticky top-0 z-30 bg-walnut text-white">
   <div class="wrap flex min-h-18 items-center justify-between gap-2 sm:gap-4">
@@ -139,6 +139,7 @@
       <div>
         <h2 class="text-4xl text-walnut sm:text-5xl">Build your order request</h2>
         <p class="mt-3 max-w-[60ch] text-lg">Prices aren't published online. We quote every request against current stock and the import market.</p>
+        <p class="mt-5 max-w-[62ch] border-l-4 border-walnut bg-sage-pale px-4 py-3 leading-relaxed"><strong class="font-semibold">For approved wholesale customers.</strong> The finished site would keep JJ&amp;K's <a class="underline underline-offset-4" href="https://jjkfoods.com/become-our-customer/">customer approval</a>: businesses apply, JJ&amp;K approves them, then they sign in to order. This demo is open so you can try it.</p>
 
         <div class="mt-8 grid gap-4 sm:grid-cols-[1fr_300px]">
           <div>
@@ -185,8 +186,21 @@
                 <option>JJ&amp;K arranges freight</option>
                 <option>Local delivery (NY, NJ, CT)</option>
                 <option>Our own freight carrier</option>
-                <option>Pick up in Moonachie, NJ</option>
+                <option value="pickup">Pick up in Moonachie, NJ</option>
               </select>
+            </div>
+            <div id="destination" class="grid grid-cols-[minmax(0,1fr)_7.5rem] gap-3">
+              <div>
+                <label for="city" class="mb-1 block font-semibold">Ship-to city and state</label>
+                <input id="city" autocomplete="off" placeholder="e.g. Albany, NY" class="field placeholder:text-bark/60" aria-describedby="cityErr destHelp">
+                <p id="cityErr" class="mt-1 text-sm font-medium text-error"></p>
+              </div>
+              <div>
+                <label for="zip" class="mb-1 block font-semibold">ZIP code</label>
+                <input id="zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" class="field" aria-describedby="zipErr destHelp">
+                <p id="zipErr" class="mt-1 text-sm font-medium text-error"></p>
+              </div>
+              <p id="destHelp" class="col-span-2 -mt-1 text-sm">Used to quote freight. Business addresses only.</p>
             </div>
             <div>
               <label for="notes" class="mb-1 block font-semibold">Notes (optional)</label>
@@ -254,7 +268,7 @@
       <img src="assets/photos/shelves.jpg" width="902" height="456" alt="Shop shelves stocked with imported soups, dumplings and seasonings" loading="lazy" class="h-64 w-full object-cover sm:h-80 lg:h-full">
       <div class="px-5 py-14 sm:px-8 lg:py-24 lg:pr-[max(2rem,calc((100cqw-1240px)/2+2rem))] lg:pl-14">
         <h2 class="text-4xl leading-tight sm:text-5xl">Stock your shelves with us</h2>
-        <p class="mt-5 max-w-[52ch] text-lg leading-relaxed">We supply restaurants, hotels, online retailers, specialty food and meat markets, Christkindl markets, bier gartens, cheese shops and caterers. We don't sell to the general public.</p>
+        <p class="mt-5 max-w-[52ch] text-lg leading-relaxed">We supply restaurants, hotels, online retailers, specialty food and meat markets, Christkindl markets, bier gartens, cheese shops and caterers. We don't sell to the general public, so every new account is reviewed before it can order.</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a class="btn bg-cream text-bark hover:bg-white" href="https://jjkfoods.com/become-our-customer/">Open an account</a>
           <a class="btn border border-white hover:bg-white hover:text-walnut" href="tel:+12019394234">Call 201.939.4234</a>
@@ -273,7 +287,7 @@
     <address class="leading-relaxed not-italic">4 Caesar Place<br>Moonachie, New Jersey</address>
     <p class="leading-relaxed"><a class="inline-block py-1 underline underline-offset-4" href="tel:+12019394234">201.939.4234</a><br><a class="inline-block py-1 underline underline-offset-4" href="mailto:orders@jjkfoods.com">orders@jjkfoods.com</a></p>
   </div>
-  <div class="wrap border-t border-white/25 py-5 text-sm">This is an unofficial design concept. The current JJ&amp;K website is <a class="underline" href="https://jjkfoods.com/">jjkfoods.com</a>.</div>
+  <div class="wrap border-t border-white/25 py-5 text-sm">This is an unofficial design concept, designed and built by MossByte Agency. The current JJ&amp;K website is <a class="underline" href="https://jjkfoods.com/">jjkfoods.com</a>.</div>
 </footer>
 
 <dialog id="review" aria-labelledby="reviewTitle" class="m-auto max-h-[92vh] w-[min(760px,calc(100vw-1.5rem))] overflow-y-auto rounded-sm bg-white p-5 text-bark sm:p-8">
@@ -294,6 +308,6 @@
   <p id="status" role="status" class="mt-3 font-medium"></p>
 </dialog>
 
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

@@ -198,14 +198,24 @@ $('example').addEventListener('click', () => {
   order = { 'S-107': { qty: 6, date: d }, 'S-125': { qty: 4, date: isoDate(120) }, 'S-116': { qty: 10, date: d } };
   $('company').value ||= 'Example Deli';
   $('email').value ||= 'buyer@example.com';
-  $('companyErr').textContent = $('emailErr').textContent = '';
+  $('city').value ||= 'Albany, NY';
+  $('zip').value ||= '12207';
+  for (const id in RULES) $(id + 'Err').textContent = '';
   save(); renderResults(); renderOrder();
   $('allDates').focus({ preventScroll: true });
 });
 
+const pickup = () => $('ship').value === 'pickup';
+const shipping = () => $('ship').selectedOptions[0].text;
+const destination = () => pickup() ? '' : `${$('city').value.trim()} ${$('zip').value.trim()}`;
+const showDestination = () => { $('destination').hidden = pickup(); };
+$('ship').addEventListener('change', showDestination);
+
 const RULES = {
   company: v => v.trim() ? '' : 'Enter your company name so we know who to quote.',
-  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Enter an email address like name@company.com.'
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Enter an email address like name@company.com.',
+  city: v => pickup() || v.trim() ? '' : 'Enter the delivery city and state.',
+  zip: v => pickup() || /^\d{5}(-\d{4})?$/.test(v.trim()) ? '' : 'Enter a 5-digit ZIP.'
 };
 function check(id) {
   const msg = RULES[id]($(id).value);
@@ -230,7 +240,7 @@ $('reqForm').addEventListener('submit', e => {
   for (const id in RULES) if (!check(id)) bad.push($(id));
   if (bad.length) { bad[0].focus(); return; }
 
-  $('summary').innerHTML = [['Status', 'Waiting for JJ&K review'], ['Company', $('company').value], ['Email', $('email').value], ['Shipping', $('ship').value], ['Notes', $('notes').value]]
+  $('summary').innerHTML = [['Status', 'Waiting for JJ&K review'], ['Company', $('company').value], ['Email', $('email').value], ['Shipping', shipping()], ['Ship to', destination()], ['Notes', $('notes').value]]
     .filter(r => r[1].trim()).map(([k, v]) => `<dt class="font-semibold">${k}</dt><dd class="min-w-0">${esc(v)}</dd>`).join('');
   $('reviewRows').innerHTML = rows().map(r => `<tr class="border-b border-rule align-top"><td class="py-2.5 pr-3 whitespace-nowrap">${r[0]}</td><td class="py-2.5 pr-3">${esc(r[1])}</td><td class="py-2.5 pr-3 tabular-nums">${r[3]}</td><td class="py-2.5 pr-3 whitespace-nowrap">${r[4]}</td><td class="hidden py-2.5 whitespace-nowrap sm:table-cell">To be quoted</td></tr>`).join('');
   $('status').textContent = '';
@@ -238,7 +248,7 @@ $('reqForm').addEventListener('submit', e => {
 });
 
 const rows = () => Object.entries(order).map(([id, l]) => [id, item(id).name, item(id).pack, l.qty, l.date]);
-const header = () => [['Company', $('company').value], ['Email', $('email').value], ['Shipping', $('ship').value], ['Notes', $('notes').value]];
+const header = () => [['Company', $('company').value], ['Email', $('email').value], ['Shipping', shipping()], ['Ship to', destination()], ['Notes', $('notes').value]].filter(r => r[1].trim());
 
 $('closeReview').addEventListener('click', () => $('review').close());
 $('copy').addEventListener('click', async () => {
@@ -268,4 +278,4 @@ $('menuBtn').addEventListener('click', () => toggleMenu($('menu').hidden));
 $('menu').addEventListener('click', e => { if (e.target.closest('a')) toggleMenu(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('menu').hidden) { toggleMenu(false); $('menuBtn').focus(); } });
 
-renderBrands(); renderResults(); renderOrder();
+showDestination(); renderBrands(); renderResults(); renderOrder();
