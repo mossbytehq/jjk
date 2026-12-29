@@ -273,9 +273,14 @@ const renderBrands = () => $('brandList').innerHTML = BRANDS[$('brandCat').value
 $('brandCat').addEventListener('change', renderBrands);
 
 /* ---------- Mobile menu ---------- */
-const toggleMenu = open => { $('menu').hidden = !open; $('menuBtn').setAttribute('aria-expanded', open); $('menuBtn').ariaLabel = $('menuBtn').title = open ? 'Close menu' : 'Open menu'; $('menuBtn').querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu'); };
-$('menuBtn').addEventListener('click', () => toggleMenu($('menu').hidden));
-$('menu').addEventListener('click', e => { if (e.target.closest('a')) toggleMenu(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('menu').hidden) { toggleMenu(false); $('menuBtn').focus(); } });
+const menuOpen = () => $('menu').classList.contains('open');
+const toggleMenu = open => {
+  $('menu').classList.toggle('open', open);
+  $('menuBtn').setAttribute('aria-expanded', open);
+  $('menuBtn').ariaLabel = $('menuBtn').title = open ? 'Close menu' : 'Open menu';
+};
+$('menuBtn').addEventListener('click', () => toggleMenu(!menuOpen()));
+document.addEventListener('click', e => { if (menuOpen() && !e.target.closest('#menuBtn') && (e.target.closest('a') || !e.target.closest('#menu'))) toggleMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen()) { toggleMenu(false); $('menuBtn').focus(); } });
 
 showDestination(); renderBrands(); renderResults(); renderOrder();
