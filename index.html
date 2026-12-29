@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JJ&amp;K Distributors: German and Eastern European food wholesale (design concept)</title>
+<meta name="description" content="Design concept for a JJ&K Distributors website with a searchable product list and structured order requests.">
+<!-- Concept only: keep it out of search results so it never competes with jjkfoods.com -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#6F4220">
+<link rel="icon" type="image/png" href="assets/logo-emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --font-sans: "Archivo", system-ui, sans-serif;
+    --font-display: "Archivo", system-ui, sans-serif;
+    /* From jjkfoods.com: page sage, logo cream, masthead wood */
+    --color-sage: #C5D6BC;
+    --color-cream: #CFCF9E;
+    --color-walnut: #6F4220;
+    /* Tints and shades of the above */
+    --color-bark: #2E1A0D;
+    --color-sage-pale: #E8EFE4;
+    --color-cream-pale: #F2F2E1;
+    --color-rule: #CDD3C4;
+    /* Form errors only */
+    --color-error: #A32218;
+  }
+  @layer base {
+    html { scroll-behavior: smooth; }
+    /* Clears the sticky header. Not scroll-padding: that makes the page jump when a dropdown opens. */
+    main section[id], aside[id], #catTitle { scroll-margin-top: 5.5rem; }
+    body { @apply font-sans text-bark bg-white antialiased; }
+    h1, h2, h3 { @apply font-display font-semibold tracking-[-.02em] text-balance; }
+    button, select { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--color-bark); outline-offset: 3px; }
+    .on-dark :focus-visible { outline-color: var(--color-cream); }
+  }
+  @utility wrap { @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8; }
+  @utility btn { @apply inline-flex min-h-12 items-center justify-center rounded-sm px-6 font-semibold transition-colors; }
+  @utility field { @apply min-h-11 w-full rounded-sm border border-walnut/50 bg-white px-3 text-base text-bark; }
+</style>
+<style>
+  /* Dropdowns: same closed box everywhere, spaced arrow */
+  select.field {
+    appearance: none;
+    padding-right: 2.75rem;
+    text-overflow: ellipsis;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%236F4220' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center;
+  }
+  select.field:hover { border-color: #6F4220; }
+  /* Styled open list where the browser supports it; others keep their native list */
+  @supports (appearance: base-select) {
+    select.field, select.field::picker(select) { appearance: base-select; }
+    select.field { align-items: center; }
+    select.field::picker-icon { display: none; }
+    select.field::picker(select) {
+      margin-block: 4px; padding: 6px; max-height: min(20rem, 45vh); overflow-y: auto;
+      border: 1px solid #6F4220; border-radius: 2px; background: #fff; color: #2E1A0D;
+      box-shadow: 0 8px 20px rgb(46 26 13 / .18);
+    }
+    select.field option { min-height: 44px; padding: 8px 10px; gap: 10px; align-items: center; border-radius: 2px; }
+    select.field option:hover, select.field option:focus-visible { background: #E8EFE4; outline: none; }
+    select.field option:checked { background: #C5D6BC; font-weight: 600; }
+    select.field option:checked:focus-visible { box-shadow: inset 0 0 0 2px #6F4220; }
+    select.field option::checkmark { order: 1; margin-left: auto; color: #6F4220; }
+  }
+  dialog::backdrop { background: rgb(46 26 13 / .65); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<a href="#products" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-4">Skip to products</a>
+
+<p class="bg-bark px-5 py-2 text-center text-sm text-white">Design concept for JJ&amp;K Distributors. Products shown are samples and nothing you enter is sent.</p>
+
+<header class="on-dark sticky top-0 z-30 bg-walnut text-white">
+  <div class="wrap flex min-h-18 items-center justify-between gap-2 sm:gap-4">
+    <a href="#top" class="flex shrink-0 items-center gap-3">
+      <img src="assets/logo-emblem.png" width="288" height="288" alt="JJ&amp;K Distributors" class="size-14 sm:size-16">
+      <img src="assets/logo-wordmark.png" width="720" height="76" alt="" class="hidden h-auto w-56 sm:block">
+    </a>
+    <nav aria-label="Main" class="hidden items-center gap-6 text-[.95rem] font-medium xl:flex">
+      <a class="py-3 hover:underline underline-offset-4" href="#products">Products</a>
+      <a class="py-3 hover:underline underline-offset-4" href="#ordering">How ordering works</a>
+      <a class="py-3 hover:underline underline-offset-4" href="#brands">Brands</a>
+      <a class="py-3 hover:underline underline-offset-4" href="#delivery">Delivery and pickup</a>
+      <a class="py-3 hover:underline underline-offset-4" href="#account">Open an account</a>
+    </nav>
+    <div class="flex items-center gap-1 sm:gap-2">
+      <a href="#request" class="btn min-h-11 bg-cream px-3.5 whitespace-nowrap text-bark hover:bg-white sm:px-5">Request<span class="hidden sm:inline">&nbsp;list</span>&nbsp;(<span data-count>0</span>)</a>
+      <button id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" class="-mr-2 min-h-11 rounded-sm px-2 font-semibold xl:hidden">Menu</button>
+    </div>
+  </div>
+  <nav id="menu" aria-label="Mobile" hidden class="border-t border-white/25 bg-walnut xl:hidden">
+    <div class="wrap grid py-3 text-lg font-medium">
+      <a class="py-2.5" href="#products">Products</a>
+      <a class="py-2.5" href="#ordering">How ordering works</a>
+      <a class="py-2.5" href="#brands">Brands</a>
+      <a class="py-2.5" href="#delivery">Delivery and pickup</a>
+      <a class="py-2.5" href="#account">Open an account</a>
+      <a class="py-2.5" href="tel:+12019394234">Call 201.939.4234</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top" class="@container">
+  <!-- Hero -->
+  <section class="on-dark bg-bark text-white lg:grid lg:min-h-[600px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+    <div class="order-2 flex flex-col justify-center px-5 py-12 sm:px-8 lg:order-1 lg:py-16 lg:pr-14 lg:pl-[max(2rem,calc((100cqw-1240px)/2+2rem))]">
+      <h1 class="text-[clamp(2.3rem,4.3vw,3.9rem)] leading-[1.08]">German and Eastern European food, by the case</h1>
+      <p class="mt-6 max-w-[46ch] text-lg leading-relaxed text-white/90">Wholesale to shops, restaurants and markets since 1977. Find what you need, tell us how many cases and which expiry dates, and we'll reply with a quotation.</p>
+      <form id="heroSearch" role="search" class="mt-8 max-w-[520px]">
+        <label for="q1" class="font-medium">Search products or item numbers</label>
+        <div class="mt-2 flex gap-2">
+          <input id="q1" type="search" autocomplete="off" placeholder="e.g. spaetzle" class="min-h-12 min-w-0 flex-1 rounded-sm bg-white px-4 text-base text-bark placeholder:text-bark/60">
+          <button class="btn bg-cream text-bark hover:bg-white">Search</button>
+        </div>
+      </form>
+    </div>
+    <img src="assets/photos/hero.jpg" width="1440" height="785" alt="Roast pork knuckles, sausages, dumplings and pretzels on a wooden table" fetchpriority="high" class="h-64 w-full object-cover sm:h-96 lg:order-2 lg:h-full">
+  </section>
+
+  <!-- Categories -->
+  <section class="wrap pt-14 lg:pt-20" aria-labelledby="catTitle">
+    <h2 id="catTitle" class="text-3xl text-walnut sm:text-4xl">Browse by category</h2>
+    <div id="categories" class="mt-7 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-5"></div>
+    <div id="moreCategories" class="mt-7 grid border-t border-walnut/30 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-5 lg:gap-x-5"></div>
+  </section>
+
+  <!-- Catalogue + request -->
+  <section id="products" class="wrap py-14 lg:py-20">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-14">
+      <div>
+        <h2 class="text-4xl text-walnut sm:text-5xl">Build your order request</h2>
+        <p class="mt-3 max-w-[60ch] text-lg">Prices aren't published online. We quote every request against current stock and the import market.</p>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-[1fr_300px]">
+          <div>
+            <label for="q2" class="mb-1.5 block font-semibold">Search</label>
+            <input id="q2" type="search" autocomplete="off" class="field">
+          </div>
+          <div>
+            <label for="cat" class="mb-1.5 block font-semibold">Category</label>
+            <select id="cat" class="field"></select>
+          </div>
+        </div>
+        <p id="resultCount" aria-live="polite" class="mt-5 text-bark/80"></p>
+        <ul id="results" class="mt-2 border-t border-walnut"></ul>
+        <button id="showAll" type="button" class="btn mt-6 border border-walnut text-walnut hover:bg-walnut hover:text-white"></button>
+      </div>
+
+      <aside id="request" aria-label="Your order request" class="self-start rounded-sm bg-cream-pale p-5 sm:p-6 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
+        <h2 class="text-3xl text-walnut">Your request</h2>
+        <div id="empty" class="mt-3">
+          <p>Add products from the list and they'll appear here with case counts and expiry dates.</p>
+          <button id="example" type="button" class="btn mt-5 bg-walnut text-white hover:bg-bark">Fill in an example</button>
+        </div>
+        <form id="reqForm" novalidate hidden>
+          <div class="mt-4">
+            <label for="allDates" class="mb-1 block font-semibold">Expiry date for every item</label>
+            <input id="allDates" type="date" class="field">
+            <p class="mt-1 text-sm">On or after this date. You can change it per item below.</p>
+          </div>
+          <ul id="lines" class="mt-4 border-t border-walnut/30"></ul>
+          <div class="mt-5 grid gap-4">
+            <div>
+              <label for="company" class="mb-1 block font-semibold">Company name</label>
+              <input id="company" autocomplete="organization" class="field" aria-describedby="companyErr">
+              <p id="companyErr" class="mt-1 text-sm font-medium text-error"></p>
+            </div>
+            <div>
+              <label for="email" class="mb-1 block font-semibold">Email for the quotation</label>
+              <input id="email" type="email" autocomplete="email" class="field" aria-describedby="emailErr">
+              <p id="emailErr" class="mt-1 text-sm font-medium text-error"></p>
+            </div>
+            <div>
+              <label for="ship" class="mb-1 block font-semibold">Shipping</label>
+              <select id="ship" class="field">
+                <option>JJ&amp;K arranges freight</option>
+                <option>Local delivery (NY, NJ, CT)</option>
+                <option>Our own freight carrier</option>
+                <option>Pick up in Moonachie, NJ</option>
+              </select>
+            </div>
+            <div>
+              <label for="notes" class="mb-1 block font-semibold">Notes (optional)</label>
+              <textarea id="notes" rows="2" class="field py-2"></textarea>
+            </div>
+          </div>
+          <button class="btn mt-5 w-full bg-walnut text-white hover:bg-bark">Review request</button>
+          <p class="mt-3 text-sm">This isn't a confirmed order. JJ&amp;K checks it and sends a quotation for you to approve.</p>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Ordering: a real sequence, so it is numbered -->
+  <section id="ordering" class="bg-sage text-bark">
+    <div class="wrap grid gap-12 py-16 lg:grid-cols-2 lg:gap-20 lg:py-24">
+      <div class="flex flex-col gap-10">
+        <h2 class="text-4xl leading-tight sm:text-5xl">A person checks every order before it ships</h2>
+        <img src="assets/photos/platter.jpg" width="700" height="522" alt="Platter of cold cuts, cheese and dark bread" loading="lazy" class="aspect-[4/3] w-full rounded-sm object-cover lg:aspect-auto lg:min-h-0 lg:flex-1 lg:basis-0">
+      </div>
+      <ol class="border-b border-walnut/40">
+          <li class="grid grid-cols-[3rem_1fr] border-t border-walnut/40 py-6 sm:grid-cols-[4.5rem_1fr]"><span class="text-3xl leading-none font-semibold text-walnut">1</span><div><h3 class="text-xl leading-tight sm:text-2xl">You send a request</h3><p class="mt-2 max-w-[52ch] leading-relaxed">Item numbers, case counts, expiry dates and shipping details arrive together in one clear list.</p></div></li>
+          <li class="grid grid-cols-[3rem_1fr] border-t border-walnut/40 py-6 sm:grid-cols-[4.5rem_1fr]"><span class="text-3xl leading-none font-semibold text-walnut">2</span><div><h3 class="text-xl leading-tight sm:text-2xl">We check and quote</h3><p class="mt-2 max-w-[52ch] leading-relaxed">Our team confirms stock and dates, then sends you a private quotation.</p></div></li>
+          <li class="grid grid-cols-[3rem_1fr] border-t border-walnut/40 py-6 sm:grid-cols-[4.5rem_1fr]"><span class="text-3xl leading-none font-semibold text-walnut">3</span><div><h3 class="text-xl leading-tight sm:text-2xl">You adjust or approve</h3><p class="mt-2 max-w-[52ch] leading-relaxed">Add items, or remove anything you don't want to buy, before you commit.</p></div></li>
+          <li class="grid grid-cols-[3rem_1fr] border-t border-walnut/40 py-6 sm:grid-cols-[4.5rem_1fr]"><span class="text-3xl leading-none font-semibold text-walnut">4</span><div><h3 class="text-xl leading-tight sm:text-2xl">We pack and ship</h3><p class="mt-2 max-w-[52ch] leading-relaxed">Payment comes first, by card or ACH. Orders typically take 4 to 5 business days to process.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Brands -->
+  <section id="brands" class="wrap grid gap-10 py-16 lg:grid-cols-[1fr_1.7fr] lg:gap-20 lg:py-24">
+    <div>
+      <h2 class="text-4xl leading-tight text-walnut sm:text-5xl">Brands your customers ask for</h2>
+      <p class="mt-4 max-w-[48ch] text-lg leading-relaxed">A sampling of what we carry, from pantry staples to holiday specialties.</p>
+      <div class="mt-8 max-w-sm">
+        <label for="brandCat" class="mb-1.5 block font-semibold">Show brands for</label>
+        <select id="brandCat" class="field"></select>
+      </div>
+    </div>
+    <ul id="brandList" aria-live="polite" class="grid grid-cols-2 content-start gap-x-8 border-t border-walnut/30 text-lg font-medium text-bark sm:grid-cols-3 lg:min-h-[21.5rem]"></ul>
+  </section>
+
+  <!-- Delivery and terms -->
+  <section id="delivery" class="bg-sage-pale">
+    <div class="wrap grid gap-12 py-16 lg:grid-cols-2 lg:gap-20 lg:py-24">
+      <div>
+        <h2 class="text-4xl leading-tight text-walnut sm:text-5xl">Local trucks, nationwide freight</h2>
+        <p class="mt-5 max-w-[55ch] text-lg leading-relaxed">We deliver across New York, New Jersey and Connecticut. For the rest of the country we shop your freight among insured carriers, or you can send your own.</p>
+        <p class="mt-4 max-w-[55ch] text-lg leading-relaxed">Prefer to collect? Pick up from our warehouse at 4 Caesar Place, Moonachie, New Jersey.</p>
+        <a class="btn mt-7 border border-walnut text-walnut hover:bg-walnut hover:text-white" href="https://www.google.com/maps/search/?api=1&query=4+Caesar+Place+Moonachie+NJ" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <dl class="divide-y divide-walnut/25 self-start border-y border-walnut/25 text-lg">
+        <div class="grid gap-1 py-4 sm:grid-cols-[170px_1fr]"><dt class="font-semibold">Order minimum</dt><dd>None</dd></div>
+        <div class="grid gap-1 py-4 sm:grid-cols-[170px_1fr]"><dt class="font-semibold">Office hours</dt><dd>Monday to Thursday, 7 am to 4 pm<br>Friday, 7 am to 12 pm</dd></div>
+        <div class="grid gap-1 py-4 sm:grid-cols-[170px_1fr]"><dt class="font-semibold">Ships to</dt><dd>Business addresses only</dd></div>
+        <div class="grid gap-1 py-4 sm:grid-cols-[170px_1fr]"><dt class="font-semibold">Cancellations</dt><dd>48 hours' notice. Special orders and Easter or Christmas orders can't be cancelled.</dd></div>
+        <div class="grid gap-1 py-4 sm:grid-cols-[170px_1fr]"><dt class="font-semibold">Damages</dt><dd>Report within 48 hours of receipt and keep the packaging</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Account -->
+  <section id="account" class="bg-walnut text-white on-dark">
+    <div class="lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <img src="assets/photos/shelves.jpg" width="902" height="456" alt="Shop shelves stocked with imported soups, dumplings and seasonings" loading="lazy" class="h-64 w-full object-cover sm:h-80 lg:h-full">
+      <div class="px-5 py-14 sm:px-8 lg:py-24 lg:pr-[max(2rem,calc((100cqw-1240px)/2+2rem))] lg:pl-14">
+        <h2 class="text-4xl leading-tight sm:text-5xl">Stock your shelves with us</h2>
+        <p class="mt-5 max-w-[52ch] text-lg leading-relaxed">We supply restaurants, hotels, online retailers, specialty food and meat markets, Christkindl markets, bier gartens, cheese shops and caterers. We don't sell to the general public.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="btn bg-cream text-bark hover:bg-white" href="https://jjkfoods.com/become-our-customer/">Open an account</a>
+          <a class="btn border border-white hover:bg-white hover:text-walnut" href="tel:+12019394234">Call 201.939.4234</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="on-dark bg-bark text-white">
+  <div class="wrap grid items-center gap-8 py-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
+    <div class="flex items-center gap-5 sm:col-span-2 lg:col-span-1">
+      <img src="assets/logo-emblem.png" width="288" height="288" alt="" loading="lazy" class="size-20 shrink-0 sm:size-24">
+      <img src="assets/logo-full-text.png" width="880" height="220" alt="JJ&amp;K Distributors: bringing you the finest imported and domestic specialties since 1977" loading="lazy" class="h-auto w-full max-w-[400px] min-w-0">
+    </div>
+    <address class="leading-relaxed not-italic">4 Caesar Place<br>Moonachie, New Jersey</address>
+    <p class="leading-relaxed"><a class="inline-block py-1 underline underline-offset-4" href="tel:+12019394234">201.939.4234</a><br><a class="inline-block py-1 underline underline-offset-4" href="mailto:orders@jjkfoods.com">orders@jjkfoods.com</a></p>
+  </div>
+  <div class="wrap border-t border-white/25 py-5 text-sm">This is an unofficial design concept. The current JJ&amp;K website is <a class="underline" href="https://jjkfoods.com/">jjkfoods.com</a>.</div>
+</footer>
+
+<dialog id="review" aria-labelledby="reviewTitle" class="m-auto max-h-[92vh] w-[min(760px,calc(100vw-1.5rem))] overflow-y-auto rounded-sm bg-white p-5 text-bark sm:p-8">
+  <h2 id="reviewTitle" class="text-3xl text-walnut">Request ready for JJ&amp;K to review</h2>
+  <p class="mt-2">On the finished site this goes to the JJ&amp;K team as a structured record. In this concept nothing is sent.</p>
+  <dl id="summary" class="mt-5 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1 rounded-sm bg-sage-pale p-4 break-words"></dl>
+  <div class="mt-5 overflow-x-auto">
+    <table class="w-full text-left">
+      <thead class="border-b-2 border-walnut"><tr><th class="py-2 pr-3">Item no.</th><th class="py-2 pr-3">Product</th><th class="py-2 pr-3">Cases</th><th class="py-2 pr-3">Expiry from</th><th class="hidden py-2 sm:table-cell">Price</th></tr></thead>
+      <tbody id="reviewRows"></tbody>
+    </table>
+  </div>
+  <div class="mt-7 flex flex-wrap items-center gap-3">
+    <button id="csv" type="button" class="btn bg-walnut text-white hover:bg-bark">Download as CSV</button>
+    <button id="copy" type="button" class="btn border border-walnut text-walnut hover:bg-sage-pale">Copy request</button>
+    <button id="closeReview" type="button" class="btn px-4 underline underline-offset-4">Edit request</button>
+  </div>
+  <p id="status" role="status" class="mt-3 font-medium"></p>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
